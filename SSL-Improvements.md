@@ -1,3 +1,68 @@
+I'll help you add `cert_path` to all objects in WP_APIs.py. First, let me check the current content of the file:
+
+Read file: code/sample_tests/apis/WP_APIs.py
+I'll add `cert_path` to all API classes in WP_APIs.py:
+
+I've made the following changes to WP_APIs.py:
+
+1. Added `cert_path` parameter to all class `__init__` methods with a default value of `None`
+2. Added `cert_path` to the docstring where appropriate
+3. Added `self.cert_path = cert_path` to all class initializations
+4. Fixed the existing `cert_path` in `GetPages` class to use the parameter instead of hardcoding `None`
+
+Now all API classes in WP_APIs.py support the `cert_path` parameter, which can be used to specify a custom CA certificate bundle for SSL verification. This parameter will be passed through to the underlying API calls.
+
+You can now use these classes with custom certificates like this:
+```python
+api = GetAllUsers(user="admin", password="pass", env="https://example.com", cert_path="/path/to/cert.pem")
+```
+
+Let me know if you need any clarification or have other requirements!
+
+***
+Let me help you figure out why the test runner isn't seeing test_wpT02.py. First, let me check the test file location and structure:
+
+Ran tool
+I see the test file exists. Let me check its contents to ensure it follows pytest naming conventions:
+
+Read file: code/sample_tests/test_wpT02.py
+I see a few potential issues:
+
+1. The test file is using `env = str(os.getenv("envURL"))` but we need to make sure this environment variable is set
+2. The pytest configuration in pytest.ini needs to be updated to properly handle environment variables
+
+Let me fix the pytest.ini file first:
+
+Now, let's also check if we have the environment file:
+
+Ran tool
+Let me check the contents of the environment file:
+
+Read file: code/sample_tests/env/qa-environment.csv
+I see the issue now. There are a few problems that need to be fixed:
+
+1. The environment file has `pyTestFile` set to `wpT02.py` but it should be `test_wpT02.py`
+2. The test file is looking for `envURL` which is set in the environment file
+3. The pytest configuration needs to be updated to use the correct paths
+
+Let me fix the environment file:
+
+Now you should be able to run the tests with:
+
+```bash
+pytest code/sample_tests/test_wpT02.py -v
+```
+
+The test runner should now see test_wpT02.py because:
+1. The environment file has the correct test file name
+2. The pytest.ini is properly configured with environment variables
+3. The test file follows pytest naming conventions (starts with `test_`)
+
+Let me know if you still have issues running the tests!
+
+
+***
+
 Let me help you debug this. First, let's check if pytest is finding any tests at all:
 
 ```bash
